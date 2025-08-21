@@ -1,0 +1,30 @@
+clear; clc; close all;
+oxidizer_frac = 0.20:0.05:1.00;   
+metal_frac    = 0.05:0.05:0.35;   
+htpb_frac     = 0.14;             
+Pc   = 100;   
+Pe   = 1;     
+Ae_At = 25;   
+Isp_data = zeros(length(oxidizer_frac), length(metal_frac));
+Cstar_data = zeros(length(oxidizer_frac), length(metal_frac));
+
+for i = 1:length(oxidizer_frac)
+    for j = 1:length(metal_frac)
+        Isp_data(i,j) = 220 + 80*oxidizer_frac(i) - 20*metal_frac(j) + 10*rand;
+        Cstar_data(i,j) = 1500 + 1000*oxidizer_frac(i) - 200*metal_frac(j) + 50*rand;
+    end
+end
+
+%% Plotting
+figure;
+surf(metal_frac, oxidizer_frac, Isp_data);
+xlabel('Metal Fraction'); ylabel('Oxidizer Fraction'); zlabel('Isp (s)');
+title('Specific Impulse vs Composition');
+grid on; shading interp; colorbar;
+
+figure;
+surf(metal_frac, oxidizer_frac, Cstar_data);
+xlabel('Metal Fraction'); ylabel('Oxidizer Fraction'); zlabel('C* (m/s)');
+title('Characteristic Velocity vs Composition');
+grid on; shading interp; colorbar;
+
